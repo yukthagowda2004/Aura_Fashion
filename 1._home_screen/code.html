@@ -162,21 +162,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <!-- Desktop Category Navigation Bar -->
-    <nav aria-label="Primary Categories" class="hidden lg:block bg-surface-low border-t border-outline-variant">
-      <div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center gap-gutter-xl h-12">
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+    <nav aria-label="Shop Categories" class="bg-surface-low border-t border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-wrap items-center justify-center gap-x-gutter-xl min-h-12 py-1">
+        <a href="../2._category_product_listing/code.html?category=men" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Men</span>
         </a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-secondary text-secondary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+        <a href="../2._category_product_listing/code.html?category=women" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-secondary text-on-surface hover:text-secondary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Women</span>
         </a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-success text-on-surface hover:text-success font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+        <a href="../2._category_product_listing/code.html?category=kids" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-success text-on-surface hover:text-success font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Kids</span>
         </a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-secondary text-on-surface hover:text-secondary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+        <a href="../2._category_product_listing/code.html?category=beauty" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-secondary text-on-surface hover:text-secondary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Beauty</span>
         </a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+        <a href="../2._category_product_listing/code.html?category=home-kitchen" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Home &amp; Kitchen</span>
         </a>
       </div>
@@ -184,19 +184,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Mobile Collapsible Navigation Drawer -->
     <nav id="mobile-nav-drawer" hidden aria-label="Mobile Categories" class="lg:hidden bg-surface border-t border-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
-      <a href="../2._category_product_listing/code.html" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
+      <a href="../2._category_product_listing/code.html?category=men" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
         <span>Men</span><span class="w-2 h-2 rounded-full bg-primary"></span>
       </a>
-      <a href="../2._category_product_listing/code.html" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded bg-surface-low font-label text-label-lg text-secondary">
+      <a href="../2._category_product_listing/code.html?category=women" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
         <span>Women</span><span class="w-2 h-2 rounded-full bg-secondary"></span>
       </a>
-      <a href="../2._category_product_listing/code.html" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
+      <a href="../2._category_product_listing/code.html?category=kids" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
         <span>Kids</span><span class="w-2 h-2 rounded-full bg-success"></span>
       </a>
-      <a href="../2._category_product_listing/code.html" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
+      <a href="../2._category_product_listing/code.html?category=beauty" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
         <span>Beauty</span><span class="w-2 h-2 rounded-full bg-secondary"></span>
       </a>
-      <a href="../2._category_product_listing/code.html" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
+      <a href="../2._category_product_listing/code.html?category=home-kitchen" class="min-h-[44px] flex items-center justify-between px-gutter-sm rounded hover:bg-surface-low font-label text-label-lg text-on-surface">
         <span>Home &amp; Kitchen</span><span class="w-2 h-2 rounded-full bg-primary"></span>
       </a>
     </nav>
@@ -229,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Effortless silhouettes crafted in breathable natural weaves, curated for modern Indian wardrobes.
             </p>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="../2._category_product_listing/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors duration-state-change">
+              <a href="../2._category_product_listing/code.html?category=women" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">Shop Women</span>
               </a>
               <a href="#trending" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg bg-surface text-primary border border-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-primary-container transition-colors duration-state-change">
@@ -253,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Crisp overshirts, relaxed chinos, and minimalist footwear designed for seamless weekday-to-weekend styling.
             </p>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="../2._category_product_listing/code.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors duration-state-change">
+              <a href="../2._category_product_listing/code.html?category=men" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">Shop Men</span>
               </a>
             </div>
@@ -622,11 +622,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div>
         <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-gutter-sm">Shop</h3>
         <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-muted">
-          <li><a href="../2._category_product_listing/code.html" class="hover:text-primary">Men</a></li>
-          <li><a href="../2._category_product_listing/code.html" class="hover:text-primary">Women</a></li>
-          <li><a href="../2._category_product_listing/code.html" class="hover:text-primary">Kids</a></li>
-          <li><a href="../2._category_product_listing/code.html" class="hover:text-primary">Beauty</a></li>
-          <li><a href="../2._category_product_listing/code.html" class="hover:text-primary">Home &amp; Kitchen</a></li>
+          <li><a href="../2._category_product_listing/code.html?category=men" class="hover:text-primary">Men</a></li>
+          <li><a href="../2._category_product_listing/code.html?category=women" class="hover:text-primary">Women</a></li>
+          <li><a href="../2._category_product_listing/code.html?category=kids" class="hover:text-primary">Kids</a></li>
+          <li><a href="../2._category_product_listing/code.html?category=beauty" class="hover:text-primary">Beauty</a></li>
+          <li><a href="../2._category_product_listing/code.html?category=home-kitchen" class="hover:text-primary">Home &amp; Kitchen</a></li>
         </ul>
       </div>
       <div>

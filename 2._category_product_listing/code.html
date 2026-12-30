@@ -147,13 +147,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <nav aria-label="Primary Categories" class="hidden lg:block bg-surface-low border-t border-outline-variant">
-      <div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center gap-gutter-xl h-12">
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Men</a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-secondary text-secondary font-label text-label-lg uppercase tracking-wider">Women</a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-success text-on-surface hover:text-success font-label text-label-lg uppercase tracking-wider">Kids</a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-secondary text-on-surface hover:text-secondary font-label text-label-lg uppercase tracking-wider">Beauty</a>
-        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Home &amp; Kitchen</a>
+    <nav aria-label="Shop Categories" class="bg-surface-low border-t border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-wrap items-center justify-center gap-x-gutter-xl min-h-12 py-1">
+        <a data-category-link="men" href="code.html?category=men" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Men</a>
+        <a data-category-link="women" href="code.html?category=women" aria-current="page" class="inline-flex min-h-[44px] items-center border-b-2 border-secondary text-secondary font-label text-label-lg uppercase tracking-wider">Women</a>
+        <a data-category-link="kids" href="code.html?category=kids" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-success text-on-surface hover:text-success font-label text-label-lg uppercase tracking-wider">Kids</a>
+        <a data-category-link="beauty" href="code.html?category=beauty" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-secondary text-on-surface hover:text-secondary font-label text-label-lg uppercase tracking-wider">Beauty</a>
+        <a data-category-link="home-kitchen" href="code.html?category=home-kitchen" class="inline-flex min-h-[44px] items-center border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Home &amp; Kitchen</a>
       </div>
     </nav>
 
@@ -175,10 +175,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-outline-variant">
       <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
         <div>
-          <p class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Home / Women / Curated Edit</p>
-          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mt-gutter-xs">Women&#39;s Fashion &amp; Ethnic Wear</h1>
+          <p id="category-breadcrumb" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Home / Women / Curated Edit</p>
+          <h1 id="category-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mt-gutter-xs">Women&#39;s Fashion &amp; Ethnic Wear</h1>
         </div>
-        <div class="flex items-center gap-gutter-md">
+        <div id="category-list-controls" class="flex items-center gap-gutter-md">
           <span class="font-body text-body-md text-on-surface-muted tabular-nums">Showing 120 products</span>
           <label class="flex items-center gap-gutter-sm">
             <span class="font-label text-label-md text-on-surface-muted hidden sm:inline">Sort by:</span>
@@ -194,7 +194,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Active Filter Chips & Mobile Filter Button -->
-      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div id="category-filter-chips" class="flex flex-wrap items-center justify-between gap-gutter-sm">
         <div id="active-chips" class="flex flex-wrap items-center gap-gutter-sm">
           <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface-low border border-outline-variant rounded font-label text-label-sm text-on-surface">
             <span>Brand: Fabindia</span>
@@ -224,7 +224,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <!-- Two-Column Layout: Left Sidebar Filters + Right Product Grid -->
-    <div class="flex flex-col lg:flex-row gap-gutter-xl pt-gutter-lg">
+    <div id="category-product-listing" class="flex flex-col lg:flex-row gap-gutter-xl pt-gutter-lg">
       <!-- Filter Sidebar -->
       <aside id="filter-sidebar" class="hidden lg:block w-full lg:w-64 shrink-0">
         <div class="bg-surface-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
@@ -583,6 +583,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
     </div>
+
+    <section id="category-coming-soon" hidden aria-live="polite" class="max-w-2xl mx-auto mt-gutter-xl border border-outline-variant rounded-md bg-surface-low p-gutter-xl text-center">
+      <span class="material-symbols-outlined text-[36px] text-primary" aria-hidden="true">checkroom</span>
+      <h2 id="category-coming-soon-title" class="font-headline text-headline-md text-on-surface mt-gutter-sm">Collection coming soon</h2>
+      <p class="font-body text-body-md text-on-surface-muted mt-gutter-sm">We’re preparing this collection. Browse the available women’s collection in the meantime.</p>
+      <a href="code.html?category=women" class="inline-flex min-h-[44px] items-center justify-center mt-gutter-md px-gutter-lg bg-primary text-on-primary rounded font-label text-label-md uppercase tracking-wider hover:bg-on-primary-container">Browse Women</a>
+    </section>
   </main>
 
   <footer class="bg-surface-low border-t border-outline-variant py-gutter-xl mt-section">
@@ -593,6 +600,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </footer>
 
   <script>
+    const categories = {
+      men: { label: 'Men', title: "Men's Fashion", breadcrumb: 'Home / Men / Curated Edit', available: false },
+      women: { label: 'Women', title: "Women's Fashion & Ethnic Wear", breadcrumb: 'Home / Women / Curated Edit', available: true },
+      kids: { label: 'Kids', title: "Kids' Fashion", breadcrumb: 'Home / Kids / Curated Edit', available: false },
+      beauty: { label: 'Beauty', title: 'Beauty & Personal Care', breadcrumb: 'Home / Beauty / Curated Edit', available: false },
+      'home-kitchen': { label: 'Home & Kitchen', title: 'Home & Kitchen', breadcrumb: 'Home / Home & Kitchen / Curated Edit', available: false }
+    };
+    const requestedCategory = new URLSearchParams(window.location.search).get('category');
+    const selectedCategory = Object.prototype.hasOwnProperty.call(categories, requestedCategory) ? requestedCategory : 'women';
+    const category = categories[selectedCategory];
+    document.getElementById('category-heading').textContent = category.title;
+    document.getElementById('category-breadcrumb').textContent = category.breadcrumb;
+    document.title = `${category.label} — AURA`;
+    document.getElementById('category-list-controls').hidden = !category.available;
+    document.getElementById('category-filter-chips').hidden = !category.available;
+    document.getElementById('category-product-listing').hidden = !category.available;
+    document.getElementById('category-coming-soon').hidden = category.available;
+    document.getElementById('category-coming-soon-title').textContent = `${category.label} collection coming soon`;
+    document.querySelectorAll('[data-category-link]').forEach(link => {
+      const active = link.dataset.categoryLink === selectedCategory;
+      link.classList.toggle('border-secondary', active);
+      link.classList.toggle('text-secondary', active);
+      link.classList.toggle('border-transparent', !active);
+      link.classList.toggle('text-on-surface', !active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
     const filterToggle = document.getElementById('mobile-filter-toggle');
     const sidebar = document.getElementById('filter-sidebar');
     if (filterToggle && sidebar) {

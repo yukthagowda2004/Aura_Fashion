@@ -10,7 +10,7 @@ A static fashion and lifestyle storefront prototype. The pages are plain HTML an
 - Shopping bag: `/4._shopping_bag_cart/code.html`
 - Checkout: `/5._checkout_flow/code.html`
 
-Each page has a responsive Store Modules navigation menu linking directly to Home, Product Listing, Product Detail, Shopping Bag, and Checkout; the current page is highlighted. The primary shopping flow is Home -> Product Listing -> Product Detail -> Shopping Bag -> Checkout. Category navigation leads to the available Women's listing.
+Each page has responsive navigation for the five store categories and the five storefront modules. Selecting a category opens the shared product listing with that category selected. The Women's catalog is available; other categories show a coming-soon message until their products are added. The primary shopping flow is Home -> Product Listing -> Product Detail -> Shopping Bag -> Checkout.
 
 The shopping and checkout pages are UI prototypes; they do not process orders or payments.
 
