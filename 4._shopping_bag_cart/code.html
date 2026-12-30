@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag — AURA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#496379',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#173347',
+        'secondary': '#765C24',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD5',
+        'on-secondary-container': '#402D00',
+        'tertiary': '#667F70',
+        'on-tertiary': '#0C0C0C',
+        'tertiary-container': '#DCF7E5',
+        'on-tertiary-container': '#1E3529',
+        'surface': '#FFFFFF',
+        'surface-low': '#F7F8F5',
+        'surface-container': '#F0F1EE',
+        'surface-high': '#E2E3E0',
+        'on-surface': '#191C1B',
+        'on-surface-muted': '#5C5F5D',
+        'outline': '#757875',
+        'outline-variant': '#E2E3E0',
+        'highlight': '#FBEEC3',
+        'on-highlight': '#261900',
+        'success': '#344C3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCF7E5',
+        'on-success-container': '#1E3529',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hanken Grotesk"', 'sans-serif'],
+        'headline': ['"Hanken Grotesk"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'drawer-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Focused Cart Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#home" class="flex items-center gap-gutter-xs min-h-[44px]">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-on-surface uppercase">AURA</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary mb-3" aria-hidden="true"></span>
+      </a>
+      <div class="flex items-center gap-gutter-sm font-label text-label-md text-on-surface">
+        <span class="text-primary border-b-2 border-primary pb-0.5">Bag</span>
+        <span class="text-on-surface-muted">→</span>
+        <span class="text-on-surface-muted">Address</span>
+        <span class="text-on-surface-muted">→</span>
+        <span class="text-on-surface-muted">Payment</span>
+      </div>
+      <a href="#continue" class="inline-flex items-center gap-1 min-h-[44px] font-label text-label-md text-primary hover:underline">
+        <span>Continue Shopping</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
+    <div class="flex items-baseline justify-between mb-gutter-lg">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Your Shopping Bag (<span id="bag-count">2</span> Items)</h1>
+      <button type="button" onclick="toggleEmptyState()" class="font-label text-label-sm text-on-surface-muted hover:text-primary underline">Preview Empty Bag</button>
+    </div>
+
+    <!-- Active Cart Two-Column Layout -->
+    <div id="cart-filled" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left: Cart Items List (8 cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md" id="cart-items-container">
+        <!-- Item 1 -->
+        <article data-price="1799" data-mrp="2999" class="cart-item bg-surface border border-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex gap-gutter-md items-start">
+          <img src="images/image_1.png" alt="Fabindia Handloom Sage Cotton Kurta" class="w-24 h-32 object-cover rounded border border-outline-variant shrink-0 bg-surface-low">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">FABINDIA</p>
+                <h2 class="font-title text-title-md text-on-surface">Handloom Sage Cotton Straight Kurta</h2>
+              </div>
+              <button type="button" onclick="removeItem(this)" aria-label="Remove item" class="min-w-[44px] min-h-[44px] -mt-2 -mr-2 flex items-center justify-center text-on-surface-muted hover:text-error">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">Size: <strong class="text-on-surface">M</strong> · Color: <strong class="text-on-surface">Sage Green</strong></p>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md mt-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="inline-flex items-center border border-outline-variant rounded bg-surface">
+                <button type="button" onclick="updateItemQty(this, -1)" aria-label="Decrease quantity" class="w-9 h-9 flex items-center justify-center hover:bg-surface-low">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <span class="item-qty w-8 text-center font-label text-label-md tabular-nums">1</span>
+                <button type="button" onclick="updateItemQty(this, 1)" aria-label="Increase quantity" class="w-9 h-9 flex items-center justify-center hover:bg-surface-low">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span class="item-total font-headline text-headline-sm text-on-surface tabular-nums">₹1,799</span>
+                <span class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">₹2,999</span>
+                <span class="font-label text-label-sm text-success">40% OFF</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article data-price="2699" data-mrp="3999" class="cart-item bg-surface border border-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex gap-gutter-md items-start">
+          <img src="images/image_2.png" alt="Vega Studio Off-White Leather Sneakers" class="w-24 h-32 object-cover rounded border border-outline-variant shrink-0 bg-surface-low">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">VEGA STUDIO</p>
+                <h2 class="font-title text-title-md text-on-surface">Off-White Leather Court Sneakers</h2>
+              </div>
+              <button type="button" onclick="removeItem(this)" aria-label="Remove item" class="min-w-[44px] min-h-[44px] -mt-2 -mr-2 flex items-center justify-center text-on-surface-muted hover:text-error">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">Size: <strong class="text-on-surface">UK 8</strong> · Color: <strong class="text-on-surface">Off-White</strong></p>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md mt-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="inline-flex items-center border border-outline-variant rounded bg-surface">
+                <button type="button" onclick="updateItemQty(this, -1)" aria-label="Decrease quantity" class="w-9 h-9 flex items-center justify-center hover:bg-surface-low">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <span class="item-qty w-8 text-center font-label text-label-md tabular-nums">1</span>
+                <button type="button" onclick="updateItemQty(this, 1)" aria-label="Increase quantity" class="w-9 h-9 flex items-center justify-center hover:bg-surface-low">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span class="item-total font-headline text-headline-sm text-on-surface tabular-nums">₹2,699</span>
+                <span class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">₹3,999</span>
+                <span class="font-label text-label-sm text-success">33% OFF</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right: Sticky Order Summary Card (4 cols) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+        <div data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Order Summary</h2>
+
+          <!-- Apply Coupon -->
+          <form onsubmit="event.preventDefault(); applyCoupon();" class="flex gap-gutter-sm">
+            <input id="coupon-input" type="text" placeholder="Enter coupon (e.g. AURA200)" aria-label="Coupon code" class="flex-1 min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-mono text-mono-md uppercase focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="submit" class="min-h-[44px] px-gutter-md bg-surface text-primary border border-primary rounded font-label text-label-md uppercase hover:bg-primary-container transition-colors">Apply</button>
+          </form>
+          <p id="coupon-msg" hidden class="font-body text-body-sm text-success">Coupon AURA200 applied: ₹200 saved!</p>
+
+          <!-- Flat Fee Breakdown (Individually itemized, no bundled Convenience Fee) -->
+          <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm font-body text-body-md">
+            <div class="flex justify-between">
+              <span class="text-on-surface-muted">Total MRP</span>
+              <span id="sum-mrp" class="tabular-nums text-on-surface">₹6,998</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-muted">Discount on MRP</span>
+              <span id="sum-discount" class="tabular-nums text-success">-₹2,500</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-muted">Coupon Discount</span>
+              <span id="sum-coupon" class="tabular-nums text-success">₹0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-muted">Platform Fee</span>
+              <span class="tabular-nums text-on-surface">₹20</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-muted">Delivery Fee</span>
+              <span class="tabular-nums text-success font-medium">FREE</span>
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant pt-gutter-md flex justify-between items-baseline">
+            <span class="font-title text-title-md text-on-surface">Total Amount</span>
+            <span id="sum-total" class="font-headline text-headline-md text-on-surface tabular-nums">₹4,518</span>
+          </div>
+
+          <a href="#checkout" class="w-full min-h-[48px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors flex items-center justify-center">
+            PLACE ORDER
+          </a>
+
+          <!-- Trust Badges -->
+          <div class="pt-gutter-xs flex items-center justify-between gap-gutter-sm text-on-surface-muted font-body text-body-sm">
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">lock</span>
+              <span>Secure Payment</span>
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified_user</span>
+              <span>14-Day Returns</span>
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Empty Bag State -->
+    <div id="cart-empty" hidden class="max-w-md mx-auto text-center py-section flex flex-col items-center gap-gutter-md border border-outline-variant rounded-md bg-surface-low p-gutter-xl">
+      <div class="w-16 h-16 rounded-full bg-surface border border-outline-variant flex items-center justify-center text-on-surface-muted">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">shopping_bag</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-on-surface">Your bag is empty</h2>
+      <p class="font-body text-body-md text-on-surface-muted">Looks like you haven&#39;t added any pieces to your bag yet. Explore our latest arrivals to get started.</p>
+      <button type="button" onclick="toggleEmptyState()" class="min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">
+        Continue Shopping
+      </button>
+    </div>
+  </main>
+
+  <script>
+    let couponDiscount = 0;
+    function formatINR(n) { return '₹' + n.toLocaleString('en-IN'); }
+    function recalc() {
+      const items = document.querySelectorAll('.cart-item');
+      let mrp = 0, selling = 0, count = 0;
+      items.forEach(item => {
+        const q = parseInt(item.querySelector('.item-qty').textContent, 10);
+        const p = parseInt(item.dataset.price, 10);
+        const m = parseInt(item.dataset.mrp, 10);
+        mrp += m * q;
+        selling += p * q;
+        count += q;
+        item.querySelector('.item-total').textContent = formatINR(p * q);
+      });
+      document.getElementById('bag-count').textContent = count;
+      document.getElementById('sum-mrp').textContent = formatINR(mrp);
+      document.getElementById('sum-discount').textContent = '-' + formatINR(mrp - selling);
+      document.getElementById('sum-coupon').textContent = couponDiscount ? '-' + formatINR(couponDiscount) : '₹0';
+      document.getElementById('sum-total').textContent = formatINR(Math.max(0, selling - couponDiscount + 20));
+    }
+    function updateItemQty(btn, delta) {
+      const qtyEl = btn.parentElement.querySelector('.item-qty');
+      let q = parseInt(qtyEl.textContent, 10) + delta;
+      if (q < 1) q = 1;
+      qtyEl.textContent = q;
+      recalc();
+    }
+    function removeItem(btn) {
+      btn.closest('.cart-item').remove();
+      if (document.querySelectorAll('.cart-item').length === 0) {
+        document.getElementById('cart-filled').hidden = true;
+        document.getElementById('cart-empty').hidden = false;
+      }
+      recalc();
+    }
+    function applyCoupon() {
+      couponDiscount = 200;
+      document.getElementById('coupon-msg').hidden = false;
+      recalc();
+    }
+    function toggleEmptyState() {
+      const filled = document.getElementById('cart-filled');
+      const empty = document.getElementById('cart-empty');
+      filled.hidden = !filled.hidden;
+      empty.hidden = !empty.hidden;
+    }
+  </script>
+
+
+</body></html>

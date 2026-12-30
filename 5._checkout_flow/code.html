@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — AURA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#496379',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#173347',
+        'secondary': '#765C24',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD5',
+        'on-secondary-container': '#402D00',
+        'tertiary': '#667F70',
+        'on-tertiary': '#0C0C0C',
+        'tertiary-container': '#DCF7E5',
+        'on-tertiary-container': '#1E3529',
+        'surface': '#FFFFFF',
+        'surface-low': '#F7F8F5',
+        'surface-container': '#F0F1EE',
+        'surface-high': '#E2E3E0',
+        'on-surface': '#191C1B',
+        'on-surface-muted': '#5C5F5D',
+        'outline': '#757875',
+        'outline-variant': '#E2E3E0',
+        'highlight': '#FBEEC3',
+        'on-highlight': '#261900',
+        'success': '#344C3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCF7E5',
+        'on-success-container': '#1E3529',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hanken Grotesk"', 'sans-serif'],
+        'headline': ['"Hanken Grotesk"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'drawer-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Checkout Header & Progress Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#home" class="flex items-center gap-gutter-xs min-h-[44px]">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-on-surface uppercase">AURA</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary mb-3" aria-hidden="true"></span>
+      </a>
+
+      <!-- Progress Bar: Bag -> Address -> Payment -->
+      <nav aria-label="Checkout Steps" class="flex items-center gap-gutter-sm sm:gap-gutter-md font-label text-label-md">
+        <span class="text-success inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span>Bag</span>
+        </span>
+        <span class="text-on-surface-muted">→</span>
+        <button type="button" onclick="goStep(1)" id="prog-address" class="text-primary border-b-2 border-primary pb-0.5">Address</button>
+        <span class="text-on-surface-muted">→</span>
+        <button type="button" onclick="goStep(2)" id="prog-payment" class="text-on-surface-muted pb-0.5">Payment</button>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-1 text-on-surface-muted font-body text-body-sm">
+        <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">lock</span>
+        <span>100% Secure</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
+
+    <!-- STEP 1: ADDRESS -->
+    <section id="step-1" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Select Delivery Address</h1>
+
+        <!-- Saved Addresses (Radio Selection) -->
+        <div class="flex flex-col gap-gutter-md">
+          <label class="flex items-start gap-gutter-md p-gutter-md bg-primary-container/25 border-2 border-primary rounded-md cursor-pointer">
+            <input type="radio" name="saved_address" checked class="mt-1 text-primary focus:ring-primary">
+            <div class="flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface">Ananya Sharma</span>
+                <span class="px-gutter-sm py-0.5 bg-surface border border-outline-variant rounded font-label text-label-sm">HOME</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">Flat 402, Sea Breeze Apartments, Bandra West, Mumbai, Maharashtra — <span class="font-mono">400050</span></p>
+              <p class="font-body text-body-sm text-on-surface mt-1">Mobile: <span class="font-mono">+91 98201 44510</span></p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-gutter-md p-gutter-md bg-surface border border-outline-variant rounded-md cursor-pointer hover:border-primary">
+            <input type="radio" name="saved_address" class="mt-1 text-primary focus:ring-primary">
+            <div class="flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface">Ananya Sharma</span>
+                <span class="px-gutter-sm py-0.5 bg-surface-low border border-outline-variant rounded font-label text-label-sm">OFFICE</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">Tower B, 9th Floor, One BKC, Bandra Kurla Complex, Mumbai, Maharashtra — <span class="font-mono">400051</span></p>
+              <p class="font-body text-body-sm text-on-surface mt-1">Mobile: <span class="font-mono">+91 98201 44510</span></p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Add New Address Form -->
+        <div class="bg-surface-low border border-outline-variant rounded-md p-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-md">Add New Address</h2>
+          <form onsubmit="event.preventDefault(); validateAddressForm();" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Full Name *</span>
+              <input id="addr-name" type="text" placeholder="Enter full name" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-name" hidden class="font-body text-body-sm text-error">Please enter recipient&#39;s full name.</span>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Phone Number *</span>
+              <input id="addr-phone" type="tel" placeholder="10-digit mobile number" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-phone" hidden class="font-body text-body-sm text-error">Enter a valid 10-digit Indian mobile number.</span>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Pincode *</span>
+              <input id="addr-pin" type="text" maxlength="6" value="4000" aria-invalid="true" class="min-h-[44px] px-gutter-md bg-surface border border-error rounded-sm font-mono text-mono-md focus:border-error focus:ring-1 focus:ring-error">
+              <span id="err-pin" class="font-body text-body-sm text-error">Please enter a valid 6-digit pincode.</span>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">City *</span>
+              <input type="text" placeholder="e.g. Mumbai" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Address Line 1 *</span>
+              <input type="text" placeholder="House No., Building, Street" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Address Line 2</span>
+              <input type="text" placeholder="Landmark / Locality (Optional)" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">State *</span>
+              <input type="text" placeholder="e.g. Maharashtra" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Summary -->
+      <aside class="lg:col-span-4 bg-surface-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface">Order Summary (2 Items)</h2>
+        <div class="flex justify-between font-body text-body-md">
+          <span class="text-on-surface-muted">Subtotal</span>
+          <span class="tabular-nums">₹4,498</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md">
+          <span class="text-on-surface-muted">Platform Fee</span>
+          <span class="tabular-nums">₹20</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md">
+          <span class="text-on-surface-muted">Delivery Fee</span>
+          <span class="text-success font-medium">FREE</span>
+        </div>
+        <div class="border-t border-outline-variant pt-gutter-md flex justify-between items-baseline">
+          <span class="font-title text-title-md text-on-surface">Total Payable</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">₹4,518</span>
+        </div>
+        <button type="button" onclick="goStep(2)" class="w-full min-h-[48px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+          Continue to Payment
+        </button>
+      </aside>
+    </section>
+
+    <!-- STEP 2: PAYMENT -->
+    <section id="step-2" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-on-surface">Choose Payment Method</h1>
+        <p class="font-body text-body-md text-on-surface-muted">Select a payment option below to complete your order.</p>
+
+        <!-- Radio Cards with Inline Expansion -->
+        <div class="flex flex-col gap-gutter-sm" id="payment-cards">
+          <!-- UPI (Recommended + Fastest badge) -->
+          <div class="pay-card border-2 border-primary bg-primary-container/20 rounded-md p-gutter-md">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="flex items-center gap-gutter-sm">
+                <input type="radio" name="pay_method" value="upi" checked onchange="selectPay(&#39;upi&#39;, this)" class="text-primary focus:ring-primary">
+                <span class="font-title text-title-md text-on-surface">UPI (GPay, PhonePe, Paytm)</span>
+              </span>
+              <span class="px-gutter-sm py-0.5 bg-highlight text-on-highlight rounded font-label text-label-sm">Fastest</span>
+            </label>
+            <div id="form-upi" class="pay-form mt-gutter-md pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row gap-gutter-sm">
+              <input type="text" placeholder="Enter UPI ID (e.g. ananya@okaxis)" aria-label="UPI ID" class="flex-1 min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" class="min-h-[44px] px-gutter-md bg-surface text-primary border border-primary rounded font-label text-label-md uppercase">Verify</button>
+            </div>
+          </div>
+
+          <!-- Credit/Debit Card -->
+          <div class="pay-card border border-outline-variant bg-surface rounded-md p-gutter-md">
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="pay_method" value="card" onchange="selectPay(&#39;card&#39;, this)" class="text-primary focus:ring-primary">
+              <span class="font-title text-title-md text-on-surface">Credit / Debit Card</span>
+            </label>
+            <div id="form-card" hidden class="pay-form mt-gutter-md pt-gutter-md border-t border-outline-variant grid grid-cols-2 gap-gutter-sm">
+              <input type="text" placeholder="Card Number" class="col-span-2 min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-mono text-mono-md focus:border-primary">
+              <input type="text" placeholder="MM / YY" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-mono text-mono-md focus:border-primary">
+              <input type="password" placeholder="CVV" class="min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-mono text-mono-md focus:border-primary">
+            </div>
+          </div>
+
+          <!-- Net Banking -->
+          <div class="pay-card border border-outline-variant bg-surface rounded-md p-gutter-md">
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="pay_method" value="netbanking" onchange="selectPay(&#39;netbanking&#39;, this)" class="text-primary focus:ring-primary">
+              <span class="font-title text-title-md text-on-surface">Net Banking</span>
+            </label>
+            <div id="form-netbanking" hidden class="pay-form mt-gutter-md pt-gutter-md border-t border-outline-variant">
+              <select aria-label="Select Bank" class="w-full min-h-[44px] px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary">
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>State Bank of India</option>
+                <option>Axis Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Wallet -->
+          <div class="pay-card border border-outline-variant bg-surface rounded-md p-gutter-md">
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="pay_method" value="wallet" onchange="selectPay(&#39;wallet&#39;, this)" class="text-primary focus:ring-primary">
+              <span class="font-title text-title-md text-on-surface">Wallets (Amazon Pay, Mobikwik)</span>
+            </label>
+            <div id="form-wallet" hidden class="pay-form mt-gutter-md pt-gutter-md border-t border-outline-variant">
+              <p class="font-body text-body-sm text-on-surface-muted">You will be redirected to your selected wallet to authorize ₹4,518.</p>
+            </div>
+          </div>
+
+          <!-- Cash on Delivery -->
+          <div class="pay-card border border-outline-variant bg-surface rounded-md p-gutter-md">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="flex items-center gap-gutter-sm">
+                <input type="radio" name="pay_method" value="cod" onchange="selectPay(&#39;cod&#39;, this)" class="text-primary focus:ring-primary">
+                <span class="font-title text-title-md text-on-surface">Cash on Delivery (COD)</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-muted">+₹40 COD fee</span>
+            </label>
+            <div id="form-cod" hidden class="pay-form mt-gutter-md pt-gutter-md border-t border-outline-variant">
+              <p class="font-body text-body-sm text-on-surface-muted">A ₹40 Cash on Delivery handling fee applies. Pay via cash or UPI at your doorstep.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Summary & Pay Now -->
+      <aside class="lg:col-span-4 bg-surface-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface">Payment Summary</h2>
+        <div class="flex justify-between items-baseline border-b border-outline-variant pb-gutter-md">
+          <span class="font-title text-title-md text-on-surface">Amount Payable</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">₹4,518</span>
+        </div>
+        <button type="button" onclick="goStep(3)" class="w-full min-h-[48px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+          Pay Now · ₹4,518
+        </button>
+        <p class="font-body text-body-sm text-on-surface-muted flex items-start gap-1.5">
+          <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">verified_user</span>
+          <span>Your payment is 100% secure. We use encrypted transactions.</span>
+        </p>
+      </aside>
+    </section>
+
+    <!-- STEP 3: CONFIRMATION -->
+    <section id="step-3" hidden class="max-w-lg mx-auto text-center bg-surface-low border border-outline-variant rounded-md p-gutter-xl flex flex-col items-center gap-gutter-md">
+      <div class="w-16 h-16 rounded-full bg-success-container text-success flex items-center justify-center">
+        <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      </div>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Order Confirmed!</h1>
+      <p class="font-body text-body-md text-on-surface-muted">Thank you for shopping with AURA. Your order has been placed and is being prepared.</p>
+
+      <div class="w-full bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs text-left">
+        <div class="flex justify-between font-body text-body-md">
+          <span class="text-on-surface-muted">Order Number</span>
+          <span class="font-mono text-mono-md text-on-surface">#AUR-849201</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md">
+          <span class="text-on-surface-muted">Estimated Delivery</span>
+          <span class="font-label text-label-md text-success">Thu, 2 Jan 2027</span>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm">
+        <button type="button" class="flex-1 min-h-[44px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">Track Order</button>
+        <button type="button" onclick="goStep(1)" class="flex-1 min-h-[44px] bg-surface text-primary border border-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-primary-container">Continue Shopping</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goStep(n) {
+      document.getElementById('step-1').hidden = n !== 1;
+      document.getElementById('step-2').hidden = n !== 2;
+      document.getElementById('step-3').hidden = n !== 3;
+      const pAddr = document.getElementById('prog-address');
+      const pPay = document.getElementById('prog-payment');
+      if (n === 1) {
+        pAddr.className = 'text-primary border-b-2 border-primary pb-0.5';
+        pPay.className = 'text-on-surface-muted pb-0.5';
+      } else if (n === 2) {
+        pAddr.className = 'text-success pb-0.5';
+        pPay.className = 'text-primary border-b-2 border-primary pb-0.5';
+      } else {
+        pAddr.className = 'text-success pb-0.5';
+        pPay.className = 'text-success pb-0.5';
+      }
+    }
+    function selectPay(method, radio) {
+      document.querySelectorAll('.pay-card').forEach(c => {
+        c.classList.remove('border-2', 'border-primary', 'bg-primary-container/20');
+        c.classList.add('border', 'border-outline-variant', 'bg-surface');
+      });
+      document.querySelectorAll('.pay-form').forEach(f => f.hidden = true);
+      const card = radio.closest('.pay-card');
+      card.classList.remove('border', 'border-outline-variant', 'bg-surface');
+      card.classList.add('border-2', 'border-primary', 'bg-primary-container/20');
+      const form = document.getElementById('form-' + method);
+      if (form) form.hidden = false;
+    }
+    function validateAddressForm() {
+      const pin = document.getElementById('addr-pin');
+      const errPin = document.getElementById('err-pin');
+      errPin.hidden = /^\d{6}$/.test(pin.value.trim());
+    }
+  </script>
+
+
+</body></html>
