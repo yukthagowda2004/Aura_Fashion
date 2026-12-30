@@ -116,7 +116,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
     <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
       <div class="flex items-center gap-gutter-sm shrink-0">
-        <a href="#top" class="flex items-center gap-gutter-xs min-h-[44px] px-gutter-xs">
+        <a href="../1._home_screen/code.html" class="flex items-center gap-gutter-xs min-h-[44px] px-gutter-xs">
           <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-on-surface uppercase">AURA</span>
           <span class="w-1.5 h-1.5 rounded-full bg-secondary mb-3" aria-hidden="true"></span>
         </a>
@@ -135,7 +135,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
           <span aria-hidden="true" class="absolute top-1.5 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 bg-secondary text-on-secondary rounded-full font-label text-label-sm tabular-nums">3</span>
         </button>
-        <a href="#cart" aria-label="Shopping Bag (2 items)" class="relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface hover:bg-surface-low">
+        <a href="../4._shopping_bag_cart/code.html" aria-label="Shopping Bag (2 items)" class="relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface hover:bg-surface-low">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
           <span aria-hidden="true" class="absolute top-1.5 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 bg-primary text-on-primary rounded-full font-label text-label-sm tabular-nums">2</span>
         </a>
@@ -147,11 +147,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <nav aria-label="Primary Categories" class="hidden lg:block bg-surface-low border-t border-outline-variant">
       <div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center gap-gutter-xl h-12">
-        <a href="#men" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Men</a>
-        <a href="#women" class="inline-flex items-center h-full border-b-2 border-secondary text-secondary font-label text-label-lg uppercase tracking-wider">Women</a>
-        <a href="#kids" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-success text-on-surface hover:text-success font-label text-label-lg uppercase tracking-wider">Kids</a>
-        <a href="#beauty" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-secondary text-on-surface hover:text-secondary font-label text-label-lg uppercase tracking-wider">Beauty</a>
-        <a href="#home-kitchen" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Home &amp; Kitchen</a>
+        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Men</a>
+        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-secondary text-secondary font-label text-label-lg uppercase tracking-wider">Women</a>
+        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-success text-on-surface hover:text-success font-label text-label-lg uppercase tracking-wider">Kids</a>
+        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-secondary text-on-surface hover:text-secondary font-label text-label-lg uppercase tracking-wider">Beauty</a>
+        <a href="../2._category_product_listing/code.html" class="inline-flex items-center h-full border-b-2 border-transparent hover:border-primary text-on-surface hover:text-primary font-label text-label-lg uppercase tracking-wider">Home &amp; Kitchen</a>
+      </div>
+    </nav>
+
+    <nav aria-label="Store modules" class="border-t border-outline-variant bg-surface-low">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl">
+        <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-xs py-gutter-sm">
+          <li><a href="../1._home_screen/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Home</a></li>
+          <li><a href="../2._category_product_listing/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Product Listing</a></li>
+          <li><a href="code.html" aria-current="page" class="flex min-h-[44px] items-center justify-center rounded bg-primary-container/50 px-gutter-sm font-label text-label-md text-primary ring-1 ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Product Detail</a></li>
+          <li><a href="../4._shopping_bag_cart/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Shopping Bag</a></li>
+          <li><a href="../5._checkout_flow/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Checkout</a></li>
+        </ul>
       </div>
     </nav>
   </header>
@@ -160,11 +172,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Breadcrumb Navigation -->
     <nav aria-label="Breadcrumb" class="mb-gutter-lg">
       <ol class="flex flex-wrap items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
-        <li><a href="#home" class="hover:text-primary">Home</a></li>
+        <li><a href="../1._home_screen/code.html" class="hover:text-primary">Home</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="#women" class="hover:text-primary">Women</a></li>
+        <li><a href="../2._category_product_listing/code.html" class="hover:text-primary">Women</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="#ethnic" class="hover:text-primary">Ethnic Wear</a></li>
+        <li><a href="../2._category_product_listing/code.html" class="hover:text-primary">Ethnic Wear</a></li>
         <li aria-hidden="true">/</li>
         <li class="text-on-surface font-medium">Handloom Sage Cotton Straight Kurta</li>
       </ol>
@@ -263,7 +275,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Primary & Secondary CTAs -->
         <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
-          <button type="button" onclick="this.textContent=&#39;ADDED TO BAG ✓&#39;" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container active:scale-[0.99] transition-colors">
+          <button type="button" onclick="window.location.href=&#39;../4._shopping_bag_cart/code.html&#39;" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container active:scale-[0.99] transition-colors">
             ADD TO BAG
           </button>
           <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[48px] bg-surface text-primary border border-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-primary-container transition-colors inline-flex items-center justify-center gap-gutter-sm">

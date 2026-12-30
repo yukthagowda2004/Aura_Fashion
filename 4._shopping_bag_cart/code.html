@@ -114,7 +114,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Focused Cart Header -->
   <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
     <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
-      <a href="#home" class="flex items-center gap-gutter-xs min-h-[44px]">
+      <a href="../1._home_screen/code.html" class="flex items-center gap-gutter-xs min-h-[44px]">
         <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-on-surface uppercase">AURA</span>
         <span class="w-1.5 h-1.5 rounded-full bg-secondary mb-3" aria-hidden="true"></span>
       </a>
@@ -125,10 +125,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="text-on-surface-muted">→</span>
         <span class="text-on-surface-muted">Payment</span>
       </div>
-      <a href="#continue" class="inline-flex items-center gap-1 min-h-[44px] font-label text-label-md text-primary hover:underline">
+      <a href="../2._category_product_listing/code.html" class="inline-flex items-center gap-1 min-h-[44px] font-label text-label-md text-primary hover:underline">
         <span>Continue Shopping</span>
       </a>
     </div>
+
+    <nav aria-label="Store modules" class="border-t border-outline-variant bg-surface-low">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl">
+        <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-xs py-gutter-sm">
+          <li><a href="../1._home_screen/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Home</a></li>
+          <li><a href="../2._category_product_listing/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Product Listing</a></li>
+          <li><a href="../3._product_detail/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Product Detail</a></li>
+          <li><a href="code.html" aria-current="page" class="flex min-h-[44px] items-center justify-center rounded bg-primary-container/50 px-gutter-sm font-label text-label-md text-primary ring-1 ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Shopping Bag</a></li>
+          <li><a href="../5._checkout_flow/code.html" class="flex min-h-[44px] items-center justify-center rounded px-gutter-sm font-label text-label-md text-on-surface hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-gutter-md">Checkout</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
@@ -249,7 +261,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="sum-total" class="font-headline text-headline-md text-on-surface tabular-nums">₹4,518</span>
           </div>
 
-          <a href="#checkout" class="w-full min-h-[48px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors flex items-center justify-center">
+          <a href="../5._checkout_flow/code.html" class="w-full min-h-[48px] bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors flex items-center justify-center">
             PLACE ORDER
           </a>
 
@@ -275,9 +287,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <h2 class="font-headline text-headline-md text-on-surface">Your bag is empty</h2>
       <p class="font-body text-body-md text-on-surface-muted">Looks like you haven&#39;t added any pieces to your bag yet. Explore our latest arrivals to get started.</p>
-      <button type="button" onclick="toggleEmptyState()" class="min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">
+      <a href="../2._category_product_listing/code.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">
         Continue Shopping
-      </button>
+      </a>
     </div>
   </main>
 

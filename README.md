@@ -10,6 +10,8 @@ A static fashion and lifestyle storefront prototype. The pages are plain HTML an
 - Shopping bag: `/4._shopping_bag_cart/code.html`
 - Checkout: `/5._checkout_flow/code.html`
 
+Each page has a responsive Store Modules navigation menu linking directly to Home, Product Listing, Product Detail, Shopping Bag, and Checkout; the current page is highlighted. The primary shopping flow is Home -> Product Listing -> Product Detail -> Shopping Bag -> Checkout. Category navigation leads to the available Women's listing.
+
 The shopping and checkout pages are UI prototypes; they do not process orders or payments.
 
 ## Deploy to Netlify
